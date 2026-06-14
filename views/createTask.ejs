@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Создать задачу</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="page">
+  <div class="container">
+    <div style="display: flex; justify-content: flex-end; margin-bottom: 16px;">
+        <button id="themeToggle" class="button button--small">🌙 Тёмная тема</button>
+    </div>
+    <div class="card">
+      <h1 class="title title--small">Создать задачу</h1>
+      <form action="/createTask" method="post" class="form">
+        <div class="form__group">
+          <label class="form__label" for="title">Название</label>
+          <input class="form__input" type="text" name="title" id="title" required>
+        </div>
+        <div class="form__group">
+          <label class="form__label" for="description">Описание</label>
+          <textarea class="form__textarea" name="description" id="description" required></textarea>
+        </div>
+        <div class="form__group">
+          <label class="form__label" for="startTime">Срок</label>
+          <input class="form__input" type="datetime-local" name="startTime" id="startTime">
+        </div>
+        <div class="form__group">
+          <label class="form__label" for="priority">Приоритет</label>
+          <select class="form__select" name="priority" id="priority">
+            <option>очень низкий</option>
+            <option>низкий</option>
+            <option selected>средний</option>
+            <option>высокий</option>
+            <option>очень высокий</option>
+          </select>
+        </div>
+        <button class="button" type="submit">Создать</button>
+        <a href="/" class="button button--secondary">Назад</a>
+      </form>
+    </div>
+  </div>
+  <script>
+        const now = new Date();
+        const minDateTime = now.toISOString().slice(0, 16);
+        const startTimeInput = document.getElementById('startTime');
+        if (startTimeInput) startTimeInput.min = minDateTime;
+    </script>
+    <script>
+    const themeToggle = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark') {
+        document.body.classList.add('dark');
+        themeToggle.textContent = '☀️ Светлая тема';
+    }
+    themeToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        const isDark = document.body.classList.contains('dark');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        themeToggle.textContent = isDark ? '☀️ Светлая тема' : '🌙 Тёмная тема';
+    });
+    </script>
+</body>
+</html>

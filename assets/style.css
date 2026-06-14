@@ -1,0 +1,534 @@
+/* ===== СВЕТЛАЯ ТЕМА (по умолчанию) ===== */
+:root {
+  /* Основные цвета */
+  --bg-page: #fefefe;
+  --bg-card: #fddada;
+  --bg-card-alt: #ffffff;
+  --bg-input: #ffffff;
+  --bg-stats: linear-gradient(135deg, #ffffff 0%, #ffa29a 100%);
+  
+  /* Текст */
+  --text-primary: #270000;
+  --text-secondary: #ad1a00;
+  --text-muted: #a3401f;
+  
+  /* Границы */
+  --border-light: #fbd9d3;
+  --border-hover: #ffb09c;
+  
+  /* Кнопки */
+  --button-primary: #ee2400;
+  --button-primary-hover: #900000;
+  --button-secondary: #fbd9d3;
+  --button-secondary-hover: #ffb09c;
+  --button-danger: #ee2400;
+  --button-danger-bg: transparent;
+  --button-complete: #ffb09c;
+  --button-complete-hover: #ee2400;
+  
+  /* Тени */
+  --shadow-sm: rgba(144, 0, 0, 0.08);
+  --shadow-md: rgba(144, 0, 0, 0.12);
+  --shadow-lg: rgba(144, 0, 0, 0.16);
+  
+  /* Прогресс */
+  --progress-bg: #fbd9d3;
+  --progress-bar: #ee2400;
+  
+  /* Выполненные задачи */
+  --task-completed-opacity: 0.7;
+  --task-completed-bg: #fff5f2;
+}
+
+/* ===== ТЁМНАЯ ТЕМА (красная) ===== */
+body.dark {
+  --bg-page: #0b0b0b;
+  --bg-card: #202020;
+  --bg-card-alt: #202020;
+  --bg-input: #202020;
+  --bg-stats: linear-gradient(135deg, #202020 0%, #250000 100%);
+  
+  --text-primary: hsl(0, 95%, 83%);
+  --text-secondary: #bf0000;
+  --text-muted: #800000;
+  
+  --border-light: #400000;
+  --border-hover: #800000;
+  
+  --button-primary: #bf0000;
+  --button-primary-hover: #ff0000;
+  --button-secondary: #400000;
+  --button-secondary-hover: #800000;
+  --button-danger: #ff0000;
+  --button-danger-bg: transparent;
+  --button-complete: #800000;
+  --button-complete-hover: #bf0000;
+  
+  --shadow-sm: rgba(255, 0, 0, 0.1);
+  --shadow-md: rgba(255, 0, 0, 0.15);
+  --shadow-lg: rgba(255, 0, 0, 0.2);
+  
+  --progress-bg: #1a0000;
+  --progress-bar: #ff0000;
+  
+  --task-completed-opacity: 0.5;
+  --task-completed-bg: #0a0000;
+}
+
+/* ===== БАЗОВЫЕ СТИЛИ ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.page {
+  background-color: var(--bg-page);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* ----- КАРТОЧКИ ----- */
+.card {
+  background: var(--bg-card);
+  border-radius: 24px;
+  box-shadow: 0 8px 20px var(--shadow-md);
+  padding: 28px 32px;
+  margin-bottom: 24px;
+  border: 1px solid var(--border-light);
+  transition: all 0.2s ease;
+}
+
+.card--header {
+  background: var(--bg-card);
+}
+
+.card--task:hover {
+  box-shadow: 0 12px 24px var(--shadow-lg);
+  border-color: var(--border-hover);
+}
+
+/* ----- ЗАГОЛОВКИ ----- */
+.title {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+  color: var(--text-primary);
+}
+
+.title--small {
+  font-size: 22px;
+  margin-bottom: 16px;
+}
+
+.title--center {
+  text-align: center;
+}
+
+/* ----- ФОРМЫ ----- */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form__group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form__label {
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-size: 14px;
+  letter-spacing: 0.3px;
+}
+
+.form__input,
+.form__textarea,
+.form__select {
+  padding: 12px 14px;
+  border: 1px solid var(--border-light);
+  border-radius: 14px;
+  font-size: 15px;
+  transition: 0.2s;
+  background: var(--bg-input);
+  color: var(--text-primary);
+  font-family: inherit;
+}
+
+.form__input:focus,
+.form__textarea:focus,
+.form__select:focus {
+  outline: none;
+  border-color: var(--border-hover);
+  box-shadow: 0 0 0 3px rgba(238, 36, 0, 0.2);
+}
+
+.form__textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* ----- КНОПКИ ----- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--button-primary);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 40px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--button-primary-hover);
+  transform: translateY(-1px);
+}
+
+.button--secondary {
+  background: var(--button-secondary);
+  color: var(--text-primary);
+}
+
+.button--secondary:hover {
+  background: var(--button-secondary-hover);
+}
+
+.button--danger {
+  background: var(--button-danger-bg);
+  color: var(--button-danger);
+  border: 1px solid var(--button-danger);
+}
+
+.button--danger:hover {
+  background: var(--button-danger);
+  color: white;
+}
+
+.button--small {
+  padding: 6px 14px;
+  font-size: 13px;
+}
+
+.button--complete {
+  background: var(--button-complete);
+  color: var(--text-primary);
+}
+
+.button--complete:hover {
+  background: var(--button-complete-hover);
+  color: white;
+}
+
+/* ----- НАВИГАЦИЯ ----- */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.nav__links {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* ----- СЕТКА ЗАДАЧ ----- */
+.tasks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+  margin-top: 10px;
+}
+
+/* ----- КАРТОЧКА ЗАДАЧИ ----- */
+.task-card {
+  background: var(--bg-card);
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: 0 2px 8px var(--shadow-sm);
+  transition: all 0.2s;
+  border: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.task-card:hover {
+  border-color: var(--border-hover);
+  box-shadow: 0 4px 12px var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+.task-card--completed {
+  opacity: var(--task-completed-opacity);
+  background: var(--task-completed-bg);
+  border-color: var(--border-light);
+}
+
+.task-card--completed .task-card__title {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.task-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.task-card__title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.task-card__priority {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 40px;
+  background: var(--bg-page);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-light);
+}
+
+.task-card__description {
+  max-width: 300px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.task-card__date {
+  font-size: 12px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.task-card__actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+/* ----- СТАТИСТИКА ----- */
+.stats {
+  background: var(--bg-stats);
+  border: 1px solid var(--border-light);
+}
+
+.stats__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.stats__item {
+  text-align: center;
+  padding: 16px;
+  background: var(--bg-page);
+  border-radius: 20px;
+  border: 1px solid var(--border-light);
+  transition: all 0.2s;
+}
+
+.stats__item:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-2px);
+}
+
+.stats__value {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.stats__label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.stats__progress {
+  background: var(--progress-bg);
+  border-radius: 20px;
+  height: 8px;
+  overflow: hidden;
+}
+
+.stats__progress-bar {
+  background: var(--progress-bar);
+  height: 100%;
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+/* ----- УТИЛИТЫ ----- */
+.text-center {
+  text-align: center;
+}
+
+.text-error {
+  color: var(--button-danger);
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+/* ----- ССЫЛКИ ----- */
+a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+a:hover {
+  color: var(--text-primary);
+  text-decoration: underline;
+}
+
+/* ----- SVG ИКОНКИ ----- */
+.icon {
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+  stroke: var(--text-secondary);
+  stroke-width: 1.7;
+  fill: none;
+}
+
+.icon--check {
+  stroke: var(--button-complete);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* ----- СКРОЛЛБАР ----- */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-page);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-light);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-hover);
+}
+.task-card,
+.task-card__title,
+.task-card__description,
+.task-card__date {
+  word-wrap: break-word;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  white-space: normal;
+}
+
+/* Заголовок задачи — не более 2 строк с обрезанием */
+.task-card__title {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  max-width: 100%;
+}
+
+/* Описание задачи — не более 3 строк с обрезанием */
+.task-card__description {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  max-width: 100%;
+}
+
+/* Приоритет и дата — переносятся нормально */
+.task-card__priority {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100px;
+  flex-shrink: 0;
+}
+
+/* Контейнер даты */
+.task-card__date {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Если экран узкий — дату тоже переносим */
+@media (max-width: 480px) {
+  .task-card__date {
+    white-space: normal;
+  }
+  .task-card__priority {
+    white-space: normal;
+    max-width: none;
+  }
+}
+
+/* Контейнер карточки — фиксированная ширина, гибкая высота */
+.task-card {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* Сетка — карточки не растягиваются слишком сильно */
+.tasks-grid {
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+/* Кнопки в карточке — переносятся на новую строку при необходимости */
+.task-card__actions {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.task-card__actions .button {
+  flex-shrink: 0;
+}
